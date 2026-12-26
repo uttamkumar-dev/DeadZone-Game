@@ -28,7 +28,7 @@ function spawnZ(){let t=Math.random(),z=t<.65?{r:16,spd:1.7,hp:2,c:'#4caf50'}:t<
 function revive(){dead=false;p.hp=100;G[gun].a+=G[gun].m;zs=[];renderGuns();document.getElementById('go').style.display='none';}
 function restart(){p={x:1000,y:1000,r:18,hp:100,ang:0,spd:3.5};coins=100;kills=0;wave=1;G.forEach(g=>g.a=g.m);zs=[];bs=[];dead=false;renderGuns();document.getElementById('go').style.display='none';}
 renderGuns();
-function loop(){
+function loop(){if(cv.width!==innerWidth||cv.height!==innerHeight){W=cv.width=innerWidth;H=cv.height=innerHeight;}
   if(!dead){
     if(cd>0)cd--;if(firing)shoot();
     if(joy.on){let l=Math.hypot(joy.dx,joy.dy);if(l>5){let nx=p.x+(joy.dx/l)*p.spd,ny=p.y+(joy.dy/l)*p.spd;if(!hitWall(nx,p.y,18))p.x=nx;if(!hitWall(p.x,ny,18))p.y=ny;if(!firing)p.ang=Math.atan2(joy.dy,joy.dx);}}
@@ -42,9 +42,9 @@ function loop(){
     if(zs.length<5+wave*2&&Math.random()<.04)spawnZ();
     zs.forEach((z,zi)=>{let a=Math.atan2(p.y-z.y,p.x-z.x),nx=z.x+Math.cos(a)*z.spd,ny=z.y+Math.sin(a)*z.spd;if(!hitWall(nx,z.y,z.r))z.x=nx;if(!hitWall(z.x,ny,z.r))z.y=ny;drawZombie(z);if(Math.hypot(p.x-z.x,p.y-z.y)<p.r+z.r){p.hp-=0.35;if(p.hp<=0){dead=true;document.getElementById('st').innerText='Kills: '+kills+' | Wave: '+wave;document.getElementById('go').style.display='flex';}}bs.forEach((b,bi)=>{if(Math.hypot(b.x-z.x,b.y-z.y)<z.r+5){if(b.b){zs.forEach(oz=>{if(Math.hypot(b.x-oz.x,b.y-oz.y)<b.b)oz.hp-=b.d;});}else z.hp-=b.d;bs.splice(bi,1);}});});
     for(let i=zs.length-1;i>=0;i--)if(zs[i].hp<=0){zs.splice(i,1);coins+=10;kills++;if(kills%10===0)wave++;}
-    drawSoldier(p.x,p.y,p.ang);cx.restore();
+    drawSoldier(p.x,p.y,p.ang);cx.restore();if(joy.on){cx.strokeStyle='rgba(255,255,255,0.4)';cx.lineWidth=3;cx.beginPath();cx.arc(joy.sx,joy.sy,40,0,7);cx.stroke();cx.beginPath();cx.arc(joy.sx+Math.max(-35,Math.min(35,joy.dx)),joy.sy+Math.max(-35,Math.min(35,joy.dy)),16,0,7);cx.stroke();}
     document.getElementById('hp').innerText=Math.ceil(p.hp);document.getElementById('cn').innerText=coins;document.getElementById('kl').innerText=kills;document.getElementById('wv').innerText=wave;
   }
   requestAnimationFrame(loop);
 }loop();
-</script></body></html>
+</script><script type="module">import{AdMob}from'@capacitor-community/admob';AdMob.initialize().then(()=>AdMob.showBanner({adId:'ca-app-pub-3940256099942544/6300978111',position:'TOP_CENTER',margin:0})).catch(()=>{});</script></body></html>
